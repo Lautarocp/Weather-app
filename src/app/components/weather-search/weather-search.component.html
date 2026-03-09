@@ -1,0 +1,31 @@
+<div class="search-container">
+  <div class="search-input-wrapper">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search for a city..."
+      [(ngModel)]="searchQuery"
+      (input)="onSearchInput(searchQuery)"
+      (blur)="closeSuggestions()"
+    />
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.35-4.35"></path>
+    </svg>
+  </div>
+
+  @if (showSuggestions && suggestions.length > 0) {
+    <div class="suggestions">
+      @for (location of suggestions; track location.name) {
+        <div
+          class="suggestion-item"
+          (click)="selectLocation(location)"
+          (mousedown)="$event.preventDefault()"
+        >
+          <span class="location-name">{{ location.name }}</span>
+          <span class="location-country">{{ location.country }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>

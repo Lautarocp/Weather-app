@@ -1,0 +1,28 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>🌤️ Weather App</h1>
+  </header>
+
+  <main class="app-main">
+    <div class="content-wrapper">
+      <app-weather-search (locationSelected)="onLocationSelected($event)"></app-weather-search>
+
+      @if (isLoading()) {
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Loading weather data...</p>
+        </div>
+      } @else if (error()) {
+        <div class="error">
+          <p>{{ error() }}</p>
+        </div>
+      } @else {
+        <app-weather-display [weather]="currentWeather()"></app-weather-display>
+      }
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Weather data powered by OpenWeatherMap</p>
+  </footer>
+</div>
